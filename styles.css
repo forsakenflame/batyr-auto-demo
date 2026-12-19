@@ -872,3 +872,124 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
   .car--skel::after { animation: none; }
   .cmpbar, .cmpbar.is-shown { transition: opacity .2s linear, visibility 0s; }
 }
+
+/* =====================================================================
+   Фишки Batyr Auto (19.12.2026)
+   ===================================================================== */
+
+/* ---------- Сотовый светильник, как на потолке их шоурума ---------- */
+.stage::before { clip-path: polygon(33% 0, 67% 0, 100% 100%, 0 100%); }
+.stage__hex {
+  position: absolute; left: 46.5%; width: 25%; top: -34%; overflow: visible; pointer-events: none;
+  fill: none; stroke: #fff4ef; stroke-width: 1.1; stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(255, 214, 204, .75));
+  opacity: 0; animation: hexOn 1.4s .1s linear forwards;
+}
+.stage__hexglow { stroke: #ffd6cc; stroke-width: 3.4; opacity: .22; }
+/* загорается как лампа: вспышка, мигание, ровный свет */
+@keyframes hexOn { 0% { opacity: 0; } 9% { opacity: .85; } 15% { opacity: .12; } 24% { opacity: .9; } 30% { opacity: .5; } 42%, 100% { opacity: 1; } }
+@media (max-width: 860px) { .stage__hex { top: -5%; } }
+
+/* ---------- Цифры салона ---------- */
+.facts { padding-block: clamp(28px, 4vw, 44px); background: var(--bg-2); border-block: 1px solid var(--line); }
+.facts__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact { display: grid; gap: 6px; padding: 4px 22px; opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.fact:first-child { padding-left: 0; }
+.fact + .fact { border-left: 1px solid var(--line); }
+.facts__list.is-in .fact { opacity: 1; transform: none; }
+.facts__list.is-in .fact:nth-child(2) { transition-delay: .08s; }
+.facts__list.is-in .fact:nth-child(3) { transition-delay: .16s; }
+.facts__list.is-in .fact:nth-child(4) { transition-delay: .24s; }
+.fact__num { font: 700 clamp(32px, 3.8vw, 50px)/1 var(--font-d); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fact span { color: var(--ink-soft); font-size: 15px; }
+.facts__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 28px; }
+.owner {
+  display: inline-flex; align-items: center; gap: 14px; min-height: 44px; padding: 10px 18px 10px 10px;
+  border-radius: 18px; border: 1px solid var(--line); background: var(--surface); text-decoration: none;
+  transition: border-color .2s var(--ease), transform .16s var(--ease);
+}
+.owner__ic { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #f7a23b, #e3302a 52%, #a8318f); }
+.owner__ic .icon { width: 24px; height: 24px; }
+.owner__text { display: grid; gap: 2px; font-size: 14px; color: var(--ink-soft); }
+.owner__text b { color: var(--ink); font-size: 16px; font-weight: 600; }
+.owner > .icon { color: var(--ink-soft); }
+.owner:active { transform: scale(.98); }
+@media (hover: hover) { .owner:hover { border-color: rgba(227, 48, 42, .5); } .owner:hover > .icon { color: var(--accent); } }
+.facts__src { font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+  .fact, .fact:first-child { padding: 2px 0 2px 16px; }
+  .fact:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+/* ---------- Вручение с красным бантом ---------- */
+.gift { background: linear-gradient(180deg, var(--bg-2), var(--bg)); overflow: hidden; }
+.gift__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.gift__text .draft-note { margin: 24px 0 0; }
+.gift__stage { position: relative; aspect-ratio: 16 / 11; }
+.gift__hex {
+  position: absolute; left: 31%; width: 38%; top: 2%; overflow: visible;
+  fill: none; stroke: #fff4ef; stroke-width: 1.1; stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(255, 214, 204, .75)); opacity: .12;
+}
+.gift__light {
+  position: absolute; left: 10%; right: 10%; top: 10%; bottom: 12%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 214, 206, .16), rgba(255, 214, 206, 0) 85%);
+  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+  opacity: 0; transition: opacity 1s .2s var(--ease);
+}
+.gift__car { position: absolute; left: 3%; right: 3%; bottom: 13%; }
+.gift__body, .gift__bow { display: block; width: 100%; height: auto; }
+.gift__bow { position: absolute; inset: 0; height: 100%; }
+.gift__floor { position: absolute; left: 0; right: 0; bottom: 4%; height: 22%; background: radial-gradient(50% 50% at 50% 50%, rgba(227, 48, 42, .18), transparent 70%); }
+/* бант: лента ложится сверху вниз → хвосты → петли → узел */
+.gift__band, .gift__tail, .gift__loop, .gift__knot { transform-box: fill-box; }
+.gift__band { transform-origin: 50% 0; transform: scaleY(0); transition: transform .9s cubic-bezier(.65, 0, .35, 1) .35s; }
+.gift__tail { transform-origin: 50% 0; transform: scaleY(0); transition: transform .55s var(--ease); }
+.gift__loop { transform: scale(0); transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
+.gift__loop--l { transform-origin: 100% 70%; }
+.gift__loop--r { transform-origin: 0 70%; }
+.gift__knot { transform-origin: 50% 50%; transform: scale(0); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.is-tied .gift__hex { animation: hexOn 1.3s linear forwards; }
+.is-tied .gift__light { opacity: 1; }
+.is-tied .gift__band { transform: none; }
+.is-tied .gift__tail { transform: none; transition-delay: 1.15s; }
+.is-tied .gift__loop--l { transform: none; transition-delay: 1.3s; }
+.is-tied .gift__loop--r { transform: none; transition-delay: 1.42s; }
+.is-tied .gift__knot { transform: none; transition-delay: 1.65s; }
+@media (max-width: 860px) {
+  .gift__grid { grid-template-columns: minmax(0, 1fr); }
+  .gift__stage { margin-inline: -4%; }
+}
+
+/* ---------- Обмен ---------- */
+.swap__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.swap__card { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 24px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.swap__card h3 { font: 600 20px/1.25 var(--font-d); letter-spacing: -0.01em; margin-top: 8px; }
+.swap__card p { flex: 1; color: var(--ink-soft); font-size: 15px; }
+.swap__card .btn { align-self: flex-start; margin-top: 8px; }
+.swap__pair { display: flex; align-items: center; gap: 10px; }
+.swap__a, .swap__b {
+  width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 16px;
+  background: rgba(236, 214, 210, .06); border: 1px solid var(--line);
+  transition: transform .6s cubic-bezier(.65, 0, .35, 1);
+}
+.swap__b { background: rgba(227, 48, 42, .14); border-color: rgba(227, 48, 42, .35); }
+.swap__a svg, .swap__b svg { width: 38px; height: 38px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.swap__b svg { stroke: #ff8a7f; }
+.swap__arr { display: grid; transition: transform .6s cubic-bezier(.65, 0, .35, 1); }
+.swap__arr svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* при наведении две стороны обмена меняются местами */
+@media (hover: hover) {
+  .swap__card:hover .swap__a { transform: translateX(100px); }
+  .swap__card:hover .swap__b { transform: translateX(-100px); }
+  .swap__card:hover .swap__arr { transform: rotate(180deg); }
+}
+@media (max-width: 900px) { .swap__grid { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__hex, .is-tied .gift__hex { animation: none; opacity: 1; }
+  .fact { transform: none; }
+  .gift__band, .gift__tail, .gift__loop, .gift__knot { transition-duration: .01s; transition-delay: 0s !important; }
+  .swap__a, .swap__b, .swap__arr { transition: none; }
+}

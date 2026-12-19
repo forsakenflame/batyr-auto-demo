@@ -116,6 +116,35 @@
   const watch = (el) => (io ? io.observe(el) : el.classList.add('is-in'));
   $$('.reveal').forEach(watch);
 
+  /* ---------- Цифры салона: досчитываются при появлении ---------- */
+  const factsEl = $('#facts');
+  if (factsEl) {
+    const nums = $$('.fact__num', factsEl);
+    const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = (el, v) => { el.textContent = String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (el.hasAttribute('data-plus') ? '+' : ''); };
+    const runFacts = () => {
+      factsEl.classList.add('is-in');
+      if (lessMotion) return;
+      const t0 = performance.now(), dur = 1600;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+        nums.forEach((el) => show(el, +el.dataset.count * e));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      nums.forEach((el) => show(el, 0));
+      requestAnimationFrame(step);
+    };
+    if (io) new IntersectionObserver((en, obs) => { if (en[0].isIntersecting) { obs.disconnect(); runFacts(); } }, { threshold: 0.35 }).observe(factsEl);
+    else factsEl.classList.add('is-in');
+  }
+
+  /* ---------- Вручение: бант завязывается, когда машина видна ---------- */
+  const giftStage = $('#giftStage');
+  if (giftStage) {
+    if (io) new IntersectionObserver((en, obs) => { if (en[0].isIntersecting) { obs.disconnect(); giftStage.classList.add('is-tied'); } }, { threshold: 0.45 }).observe(giftStage);
+    else giftStage.classList.add('is-tied');
+  }
+
   /* ---------- Таблица: разбор CSV ---------- */
   const colKey = (h) => {
     const s = String(h || '').trim().toLowerCase().replace(/ё/g, 'е');
@@ -1083,6 +1112,7 @@
   const waUrl = (text) => `https://wa.me/${digits(CFG.whatsapp)}?text=${encodeURIComponent(text)}`;
   const updateWa = () => {
     $$('[data-wa="general"]').forEach((a) => { a.href = waUrl(t().waHello); });
+    $$('[data-wa^="swap"]').forEach((a) => { a.href = waUrl(t().waSwap[a.dataset.wa]); });
     $$('[data-wa="credit"]').forEach((a) => {
       a.href = waUrl(t().waCredit(fmt(lastCalc.price || 0), fmt(lastCalc.down || 0), months, fmt(lastCalc.pay || 0)));
     });
