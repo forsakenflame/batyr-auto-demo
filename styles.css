@@ -938,25 +938,35 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
   clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
   opacity: 0; transition: opacity 1s .2s var(--ease);
 }
-.gift__car { position: absolute; left: 3%; right: 3%; bottom: 13%; }
-.gift__body, .gift__bow { display: block; width: 100%; height: auto; }
-.gift__bow { position: absolute; inset: 0; height: 100%; }
-.gift__floor { position: absolute; left: 0; right: 0; bottom: 4%; height: 22%; background: radial-gradient(50% 50% at 50% 50%, rgba(227, 48, 42, .18), transparent 70%); }
-/* бант: лента ложится сверху вниз → хвосты → петли → узел */
-.gift__band, .gift__tail, .gift__loop, .gift__knot { transform-box: fill-box; }
-.gift__band { transform-origin: 50% 0; transform: scaleY(0); transition: transform .9s cubic-bezier(.65, 0, .35, 1) .35s; }
-.gift__tail { transform-origin: 50% 0; transform: scaleY(0); transition: transform .55s var(--ease); }
-.gift__loop { transform: scale(0); transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
-.gift__loop--l { transform-origin: 100% 70%; }
-.gift__loop--r { transform-origin: 0 70%; }
-.gift__knot { transform-origin: 50% 50%; transform: scale(0); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.gift__car { position: absolute; left: 0; right: 0; bottom: 9%; }
+.gift__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gift__floor { position: absolute; left: 0; right: 0; bottom: 2%; height: 24%; background: radial-gradient(50% 50% at 50% 50%, rgba(227, 48, 42, .2), transparent 70%); }
+/* бант: лента ложится сверху вниз → хвосты → большие петли → маленькие петли → узел */
+.gift__band, .gift__tail, .gift__loop, .gift__knot, .gift__bowshadow { transform-box: fill-box; }
+.gift__band { transform-origin: 50% 0; transform: scaleY(0); transition: transform 1s cubic-bezier(.65, 0, .35, 1) .35s; }
+.gift__bowshadow { transform-origin: 50% 50%; transform: scaleX(0); opacity: 0; transition: transform .6s var(--ease), opacity .6s; }
+.gift__tail { transform-origin: 50% 0; transform: scaleY(0); transition: transform .6s var(--ease); }
+.gift__loop { transform: scale(0); transition: transform .75s cubic-bezier(.34, 1.56, .64, 1); }
+.gift__loop--l { transform-origin: 100% 75%; }
+.gift__loop--r { transform-origin: 0 75%; }
+.gift__loop--fl { transform-origin: 100% 100%; }
+.gift__loop--fr { transform-origin: 0 100%; }
+.gift__knot { transform-origin: 50% 50%; transform: scale(0); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.gift__shine { transform: skewX(-16deg) translateX(0); }
 .is-tied .gift__hex { animation: hexOn 1.3s linear forwards; }
 .is-tied .gift__light { opacity: 1; }
 .is-tied .gift__band { transform: none; }
-.is-tied .gift__tail { transform: none; transition-delay: 1.15s; }
-.is-tied .gift__loop--l { transform: none; transition-delay: 1.3s; }
-.is-tied .gift__loop--r { transform: none; transition-delay: 1.42s; }
-.is-tied .gift__knot { transform: none; transition-delay: 1.65s; }
+.is-tied .gift__bowshadow { transform: none; opacity: .35; transition-delay: 1.2s; }
+.is-tied .gift__tail--l { transform: none; transition-delay: 1.2s; }
+.is-tied .gift__tail--r { transform: none; transition-delay: 1.28s; }
+.is-tied .gift__loop--l { transform: none; transition-delay: 1.4s; }
+.is-tied .gift__loop--r { transform: none; transition-delay: 1.5s; }
+.is-tied .gift__loop--fl { transform: none; transition-delay: 1.66s; }
+.is-tied .gift__loop--fr { transform: none; transition-delay: 1.76s; }
+.is-tied .gift__knot { transform: none; transition-delay: 1.95s; }
+/* после вручения по кузову один раз пробегает блик */
+.is-tied .gift__shine { animation: giftShine 1.6s 2.4s cubic-bezier(.45, 0, .2, 1) forwards; }
+@keyframes giftShine { to { transform: skewX(-16deg) translateX(720px); } }
 @media (max-width: 860px) {
   .gift__grid { grid-template-columns: minmax(0, 1fr); }
   .gift__stage { margin-inline: -4%; }
@@ -990,6 +1000,7 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .stage__hex, .is-tied .gift__hex { animation: none; opacity: 1; }
   .fact { transform: none; }
-  .gift__band, .gift__tail, .gift__loop, .gift__knot { transition-duration: .01s; transition-delay: 0s !important; }
+  .gift__band, .gift__tail, .gift__loop, .gift__knot, .gift__bowshadow { transition-duration: .01s; transition-delay: 0s !important; }
+  .is-tied .gift__shine { animation: none; }
   .swap__a, .swap__b, .swap__arr { transition: none; }
 }
