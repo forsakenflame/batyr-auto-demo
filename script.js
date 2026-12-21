@@ -1182,7 +1182,7 @@
       car.style.setProperty('--from', `${Math.ceil(window.innerWidth - left + 12)}px`);
     };
     // запуск через два кадра: браузер успевает нарисовать машину за краем до того, как она поедет
-    // если на сайте окно пароля (gate.js; на Batyr Auto снято 19.12.2026), машина ждёт и приезжает после входа
+    // пока на сайте окно пароля (gate.js), машина ждёт и приезжает уже после входа
     const locked = () => document.documentElement.classList.contains('ra-locked');
     document.addEventListener('ba:unlock', () => setTimeout(start, reduced ? 0 : 450), { once: true });
     const start = () => {
