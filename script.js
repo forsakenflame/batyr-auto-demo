@@ -313,8 +313,8 @@
 
   // маленькие иконки кузова для плиток (машина смотрит влево)
   // плитка «Кузов»: серебристая машина, поверх неё такая же синяя (видна у выбранной) и свет фар
-  const LAMP = { sedan: [15, 106], suv: [14, 91], hatch: [19, 106], van: [15, 104] };
-  const tileCar = (b) => `<use href="#car-${b}" style="--car:#aeb7c2"/><use class="tc__on" href="#car-${b}" style="--car:#2f7fd6"/>`
+  const LAMP = { sedan: [88, 111], suv: [88, 100], hatch: [86, 110], van: [76, 107] };
+  const tileCar = (b) => `<image href="img/mini-${b}.webp?v=1" x="35" y="24" width="330" height="138"/><image class="tc__on" href="img/mini-${b}-on.webp?v=1" x="35" y="24" width="330" height="138"/>`
     + `<ellipse class="tc__lamp" cx="${LAMP[b][0]}" cy="${LAMP[b][1]}" rx="26" ry="11" fill="url(#tLamp)"/>`;
   const BODY_IC = Object.fromEntries(BODIES.map((b) => [b, tileCar(b)]));
   BODY_IC.all = BODIES.map((b, i) => `<g transform="translate(${i % 2 ? 204 : 0} ${i < 2 ? 22 : 92}) scale(.49)">${tileCar(b)}</g>`).join('');
